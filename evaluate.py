@@ -1,10 +1,10 @@
 import matplotlib.pyplot as plt
 import numpy as np
-from baselines import greedy_policy, random_policy
+from baselines import astar_policy, greedy_policy, random_policy
 from environment import SnakeEnv
 from utils import run_episode
 
-POLICIES = [random_policy, greedy_policy]
+POLICIES = [random_policy, greedy_policy, astar_policy]
 
 def evaluate(policy, seeds, show=False):
     env = SnakeEnv()
@@ -28,4 +28,4 @@ if __name__ == "__main__":
     
         plot_policy(scores)
     
-        print(f"Best Score: {max(scores)}, Longest Length: {max(lengths)}, Average Score: {scores.mean()}, STD: {scores.std():.4}")
+        print(f"Best Score: {max(scores)}, Longest Length: {max(lengths)}, Average Length: {lengths.mean()}, Average Score: {scores.mean()}, STD: {scores.std():.4}")
