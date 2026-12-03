@@ -1,7 +1,6 @@
+import numpy as np
 import gymnasium as gym
 from gymnasium import spaces
-import numpy as np
-
 
 class SnakeEnv(gym.Env):
     UP = 0
@@ -18,7 +17,7 @@ class SnakeEnv(gym.Env):
         self.observation_space = spaces.MultiBinary(11)
         self.directions = {self.UP: (-1, 0), self.RIGHT: (0, 1), self.DOWN: (1, 0), self.LEFT: (0, -1)}
         
-    def reset(self, seed=None, options=None):
+    def reset(self, *, seed: int | None=None, options: dict | None=None):
         super().reset(seed=seed)
 
         center = self.size // 2
@@ -132,7 +131,7 @@ class SnakeEnv(gym.Env):
             # snake grows
             reward = 1.0
             self.score += 1
-            self.food = self.spawn_food()
+            self.food = self.place_food()
 
             # game won
             if self.food is None:
