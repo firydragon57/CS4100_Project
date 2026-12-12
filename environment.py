@@ -119,7 +119,7 @@ class SnakeEnv(gym.Env):
 
         # check collision
         if self.is_collision(new_head):
-            return self.get_obs(), -1.0, True, False, {"score": self.score}
+            return self.get_obs(), -2.0, True, False, {"score": self.score}
 
         # Move the head
         self.snake.insert(0, new_head)
